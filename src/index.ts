@@ -41,7 +41,7 @@ export async function runTask() {
 
   // 5. 执行任务
   console.log("📥 开始抓取 RSS 源...");
-  const fetcher = new RSSFetcher(config.rss.request_timeout);
+  const fetcher = new RSSFetcher(config.rss.request_timeout, config.rss.max_article_age_days);
   const articles = await fetcher.fetchAllFeeds(
     feeds,
     config.rss.max_articles_per_feed

@@ -3,6 +3,7 @@ rss:
   opml_path: "./config/feeds.opml"
   max_articles_per_feed: 10
   request_timeout: 10000
+  max_article_age_days: 7
 
 # 关键词过滤
 filter:

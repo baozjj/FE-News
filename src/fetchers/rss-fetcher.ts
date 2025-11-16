@@ -13,12 +13,14 @@ export interface Article {
 export class RSSFetcher {
   private parser: Parser;
   private requestTimeout: number;
+  private maxArticleAgeDays: number;
 
-  constructor(requestTimeout: number = 10000) {
+  constructor(requestTimeout: number = 10000, maxArticleAgeDays: number = 7) {
     this.parser = new Parser({
       timeout: requestTimeout,
     });
     this.requestTimeout = requestTimeout;
+    this.maxArticleAgeDays = maxArticleAgeDays;
   }
 
   /**
@@ -34,8 +36,18 @@ export class RSSFetcher {
 
       const items = rssFeed.items.slice(0, maxArticles);
 
+      // 获取指定天数前的时间
+      const oldestDate = new Date();
+      oldestDate.setDate(oldestDate.getDate() - this.maxArticleAgeDays);
+      
       for (const item of items) {
         if (!item.link) continue;
+
+        // 检查发布时间是否在指定时间内
+        const publishedDate = new Date(item.pubDate || item.isoDate || new Date().toISOString());
+        if (publishedDate < oldestDate) {
+          continue; // 跳过超过指定时间的文章
+        }
 
         articles.push({
           title: item.title || "Untitled",

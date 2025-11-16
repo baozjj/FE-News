@@ -11,6 +11,7 @@ export interface Config {
     opml_path: string;
     max_articles_per_feed: number;
     request_timeout: number;
+    max_article_age_days: number;
   };
   filter: {
     enabled: boolean;
@@ -55,6 +56,11 @@ export function loadConfig(): Config {
     config = yaml.load(fileContent) as Config;
   } catch (error) {
     throw new Error(`配置文件加载失败: ${configPath}`);
+  }
+
+  // 设置默认值
+  if (config.rss.max_article_age_days === undefined) {
+    config.rss.max_article_age_days = 7;
   }
 
   // 环境变量覆盖配置文件
