@@ -6,6 +6,7 @@ import { ArticleFilter } from "./filters/article-filter.js";
 import { ArticleCache } from "./cache/article-cache.js";
 import { DingTalkNotifier } from "./notifiers/dingtalk.js";
 import { Scheduler } from "./scheduler/scheduler.js";
+import { AIFilter } from "./ai/ai-filter.js";
 
 /**
  * 核心任务函数：抓取、过滤、推送
@@ -82,6 +83,22 @@ export async function runTask() {
     newArticles.forEach((article) => cache.add(article.link));
     cache.save();
     return;
+  }
+
+  // AI 筛选
+  if (config.ai.enabled) {
+    console.log("🤖 启用 AI 筛选...");
+    const aiFilter = new AIFilter(config.ai);
+    filteredArticles = await aiFilter.filter(filteredArticles);
+
+    if (filteredArticles.length === 0) {
+      console.log("ℹ️  AI 筛选后没有文章，跳过推送");
+      // 仍然缓存这些文章，避免下次重复处理
+      newArticles.forEach((article) => cache.add(article.link));
+      cache.save();
+      return;
+    }
+    console.log("");
   }
 
   // 推送到钉钉

@@ -29,6 +29,16 @@ export interface Config {
     path: string;
     retention_days: number;
   };
+  ai: {
+    enabled: boolean;
+    api_key: string;
+    api_url: string;
+    model: string;
+    max_tokens: number;
+    temperature: number;
+    keywords_path: string;
+    prompt: string;
+  };
 }
 
 /**
@@ -59,6 +69,12 @@ export function loadConfig(): Config {
   }
   if (process.env.FILTER_ENABLED !== undefined) {
     config.filter.enabled = process.env.FILTER_ENABLED === "true";
+  }
+  if (process.env.DEEPSEEK_API_KEY) {
+    config.ai.api_key = process.env.DEEPSEEK_API_KEY;
+  }
+  if (process.env.AI_ENABLED !== undefined) {
+    config.ai.enabled = process.env.AI_ENABLED === "true";
   }
 
   // 验证必填项

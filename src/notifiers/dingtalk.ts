@@ -94,28 +94,13 @@ export class DingTalkNotifier {
    * @returns Markdown 格式的消息
    */
   private formatMessage(articles: Article[]): string {
-    // 按订阅源分组
-    const groupedArticles = new Map<string, Article[]>();
-    
-    for (const article of articles) {
-      const feedName = article.feedName;
-      if (!groupedArticles.has(feedName)) {
-        groupedArticles.set(feedName, []);
-      }
-      groupedArticles.get(feedName)!.push(article);
-    }
-
     // 构建消息
     let message = `## 📚 前端技术资讯更新 (共 ${articles.length} 篇)\n\n`;
 
-    for (const [feedName, feedArticles] of groupedArticles) {
-      message += `### ${feedName} (${feedArticles.length} 篇)\n\n`;
-      
-      for (let i = 0; i < feedArticles.length; i++) {
-        const article = feedArticles[i];
-        const date = this.formatDate(article.published);
-        message += `${i + 1}. [${article.title}](${article.link}) - ${date}\n\n`;
-      }
+    for (let i = 0; i < articles.length; i++) {
+      const article = articles[i];
+      const date = this.formatDate(article.published);
+      message += `${i + 1}. [${article.title}](${article.link}) - ${date}\n\n`;
     }
 
     return message;
