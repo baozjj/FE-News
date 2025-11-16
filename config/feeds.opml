@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <opml version="2.0">
 	<head>
-		<title>All RSS Subscriptions for bestblogs.dev</title>
+		<title>前端技术订阅源</title>
 	</head>
 	<body>
 		<outline text="掘金本周最热" title="掘金本周最热" type="rss" xmlUrl="https://rsshub.bestblogs.dev/juejin/trending/all/weekly"/>
@@ -35,3 +35,4 @@
 		<outline text="前端早读课" title="前端早读课" type="rss" xmlUrl="https://wechat2rss.bestblogs.dev/feed/ce2456e157156d42259c1198f05a33e27b1ed959.xml"/>
 	</body>
 </opml>
+
