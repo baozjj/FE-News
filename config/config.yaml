@@ -3,7 +3,6 @@ rss:
   opml_path: "./config/feeds.opml"
   max_articles_per_feed: 10
   request_timeout: 10000
-  request_interval: 500
 
 # 关键词过滤
 filter:
@@ -12,17 +11,16 @@ filter:
 
 # 钉钉推送
 dingtalk:
-  webhook: ""  # 请通过环境变量 DINGTALK_WEBHOOK 设置（推荐）或直接填写
-  secret: ""   # 请通过环境变量 DINGTALK_SECRET 设置（推荐）或直接填写
+  webhook: "" # 请通过环境变量 DINGTALK_WEBHOOK 设置（推荐）或直接填写
+  secret: "" # 请通过环境变量 DINGTALK_SECRET 设置（推荐）或直接填写
   batch_size: 20000
 
 # 定时任务
 scheduler:
   enabled: true
-  cron: "0 * * * *"  # 每小时执行一次
+  cron: "0 * * * *" # 每小时执行一次
 
 # 缓存
 cache:
   path: "./data/cache.json"
   retention_days: 30
-

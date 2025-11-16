@@ -1,5 +1,5 @@
-import Parser from 'rss-parser';
-import type { RSSFeed } from '../parsers/opml-parser.js';
+import Parser from "rss-parser";
+import type { RSSFeed } from "../parsers/opml-parser.js";
 
 export interface Article {
   title: string;
@@ -13,14 +13,12 @@ export interface Article {
 export class RSSFetcher {
   private parser: Parser;
   private requestTimeout: number;
-  private requestInterval: number;
 
-  constructor(requestTimeout: number = 10000, requestInterval: number = 500) {
+  constructor(requestTimeout: number = 10000) {
     this.parser = new Parser({
       timeout: requestTimeout,
     });
     this.requestTimeout = requestTimeout;
-    this.requestInterval = requestInterval;
   }
 
   /**
@@ -35,12 +33,12 @@ export class RSSFetcher {
       const articles: Article[] = [];
 
       const items = rssFeed.items.slice(0, maxArticles);
-      
+
       for (const item of items) {
         if (!item.link) continue;
 
         articles.push({
-          title: item.title || 'Untitled',
+          title: item.title || "Untitled",
           link: item.link,
           published: item.pubDate || item.isoDate || new Date().toISOString(),
           summary: item.contentSnippet || item.content,
@@ -51,7 +49,11 @@ export class RSSFetcher {
 
       return articles;
     } catch (error) {
-      console.error(`抓取失败 [${feed.name}]: ${error instanceof Error ? error.message : String(error)}`);
+      console.error(
+        `抓取失败 [${feed.name}]: ${
+          error instanceof Error ? error.message : String(error)
+        }`
+      );
       return [];
     }
   }
@@ -62,28 +64,19 @@ export class RSSFetcher {
    * @param maxArticles 每个源的最大文章数
    * @returns 所有文章列表
    */
-  async fetchAllFeeds(feeds: RSSFeed[], maxArticles: number): Promise<Article[]> {
-    const allArticles: Article[] = [];
+  async fetchAllFeeds(
+    feeds: RSSFeed[],
+    maxArticles: number
+  ): Promise<Article[]> {
+    const tasks = feeds.map((feed) =>
+      (async () => {
+        return this.fetchFeed(feed, maxArticles);
+      })()
+    );
 
-    for (const feed of feeds) {
-      const articles = await this.fetchFeed(feed, maxArticles);
-      allArticles.push(...articles);
-
-      // 请求间隔，避免频率限制
-      if (this.requestInterval > 0) {
-        await this.sleep(this.requestInterval);
-      }
-    }
-
-    return allArticles;
-  }
-
-  /**
-   * 延迟函数
-   * @param ms 毫秒数
-   */
-  private sleep(ms: number): Promise<void> {
-    return new Promise(resolve => setTimeout(resolve, ms));
+    const settled = await Promise.allSettled(tasks);
+    return settled.flatMap((res) =>
+      res.status === "fulfilled" ? res.value : []
+    );
   }
 }
-
