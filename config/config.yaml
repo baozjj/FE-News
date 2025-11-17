@@ -32,14 +32,13 @@ ai:
   api_key: "" # DeepSeek API Key（推荐通过环境变量 DEEPSEEK_API_KEY 设置）
   api_url: "https://api.deepseek.com/v1/chat/completions" # DeepSeek API 地址
   model: "deepseek-chat" # 使用的模型
-  max_tokens: 4000 # 最大 token 数
+  max_tokens: # 最大 token 数
   temperature: 0.3 # 温度参数（0-1，越低越确定）
   keywords_path: "./config/keywords.txt" # 关键词文件路径（AI 会参考这些关键词进行筛选）
   prompt: | # 筛选要求（可自定义）
-    请从文章列表中筛选出最有价值的技术文章，要求：
-    1. 参考用户配置的关键词，优先选择与这些关键词相关的文章
+    我是一名前端开发工程，请从文章列表中筛选出最有价值的技术文章，要求：
+    1. 重点选择前端与AI结合、前端技术、AI技术相关的
     2. 优先选择深度技术文章（包含技术分析、实战经验、架构设计等）
     3. 排除简单的新闻、公告、产品宣传
     4. 排除过于基础的入门教程
-    5. 如果同一来源有多篇文章，优先选择质量最高的
-    6. 总共最多返回 30 篇文章
+    5. 总共最多返回 30 篇文章
