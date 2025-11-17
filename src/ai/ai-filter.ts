@@ -52,7 +52,7 @@ export class AIFilter {
   "selectedArticles": [
     {
       "link": "文章的完整链接",
-      "reason": "筛选原因（可选）"
+      "reason": "筛选原因（必填，简洁说明为什么选择这篇文章，10-50字）"
     }
   ],
   "summary": "筛选总结（可选）"
@@ -188,13 +188,20 @@ ${articlesJson}
         this.config.prompt
       );
 
-      // 根据 AI 返回的 link 筛选原始文章
+      // 根据 AI 返回的 link 筛选原始文章，并附加筛选理由
+      const reasonMap = new Map(
+        aiResponse.selectedArticles.map((item) => [item.link, item.reason])
+      );
+
       const selectedLinks = new Set(
         aiResponse.selectedArticles.map((item) => item.link)
       );
-      const filteredArticles = articles.filter((article) =>
-        selectedLinks.has(article.link)
-      );
+      const filteredArticles = articles
+        .filter((article) => selectedLinks.has(article.link))
+        .map((article) => ({
+          ...article,
+          reason: reasonMap.get(article.link), // 附加筛选理由
+        }));
 
       console.log(
         `✅ AI 筛选完成: ${filteredArticles.length}/${articles.length} 篇文章被选中`
@@ -205,13 +212,9 @@ ${articlesJson}
       }
 
       // 打印筛选原因（如果有）
-      const reasonMap = new Map(
-        aiResponse.selectedArticles.map((item) => [item.link, item.reason])
-      );
       filteredArticles.forEach((article) => {
-        const reason = reasonMap.get(article.link);
-        if (reason) {
-          console.log(`   - ${article.title}: ${reason}`);
+        if (article.reason) {
+          console.log(`   - ${article.title}: ${article.reason}`);
         }
       });
 

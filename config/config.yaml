@@ -2,7 +2,7 @@
 rss:
   opml_path: "./config/feeds.opml"
   max_articles_per_feed: 10
-  request_timeout: 10000
+  request_timeout: 50000
   max_article_age_days: 7
 
 # 关键词过滤
@@ -36,7 +36,7 @@ ai:
   temperature: 0.3 # 温度参数（0-1，越低越确定）
   keywords_path: "./config/keywords.txt" # 关键词文件路径（AI 会参考这些关键词进行筛选）
   prompt: | # 筛选要求（可自定义）
-    我是一名前端开发工程，请从文章列表中筛选出最有价值的技术文章，要求：
+    我是一名前端开发工程师，请你从文章列表中筛选出最有价值的技术文章，要求：
     1. 重点选择前端与AI结合、前端技术、AI技术相关的
     2. 优先选择深度技术文章（包含技术分析、实战经验、架构设计等）
     3. 排除简单的新闻、公告、产品宣传

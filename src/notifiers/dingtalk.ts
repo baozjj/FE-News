@@ -100,7 +100,19 @@ export class DingTalkNotifier {
     for (let i = 0; i < articles.length; i++) {
       const article = articles[i];
       const date = this.formatDate(article.published);
-      message += `${i + 1}. [${article.title}](${article.link}) - ${date}\n\n`;
+
+      // 基础格式：序号. 标题
+      let line = `${i + 1}. [${article.title}](${article.link})`;
+
+      // 如果有筛选理由，添加理由
+      if (article.reason) {
+        line += ` - ${article.reason}`;
+      }
+
+      // 添加发布日期
+      line += ` - ${date}`;
+
+      message += `${line}\n\n`;
     }
 
     return message;

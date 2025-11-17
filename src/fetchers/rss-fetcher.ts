@@ -8,6 +8,7 @@ export interface Article {
   summary?: string;
   feedName: string;
   category?: string;
+  reason?: string; // AI 筛选理由
 }
 
 export class RSSFetcher {
